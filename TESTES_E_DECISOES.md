@@ -90,7 +90,7 @@ No simulador: **Abrir .asm** → apagar a *Memória inicial* → **Executar** �
 | `sintatico.y` dividido em 6 seções numeradas | o arquivo é grande; o índice está no topo |
 | `.tac` e `.asm` gravados sempre, ao lado do programa | o TP pede que o compilador gere o arquivo automaticamente |
 | Com erro, nenhum arquivo é gerado | um `.asm` de programa errado só confundiria |
-| `entrega/` ficou como estava | é a versão da Prática 4; **não** é o TP final |
+| `entrega/` com `pratica4/` e `tp-final/` | a Prática 4 fica guardada sem mudanças e não se confunde com o TP final |
 
 ### Código-alvo
 

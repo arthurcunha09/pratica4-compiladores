@@ -19,6 +19,7 @@ make programas                        # compila os problemas do TP para saidas/p
 make verificar                        # confere os resultados num interpretador próprio (Python 3)
 make testes                           # roda todos os programas de testes/
 make saidas                           # regrava saidas/
+make entrega                          # copia os fontes para entrega/tp-final/
 make clean
 ```
 
@@ -45,7 +46,8 @@ Se houver qualquer erro (léxico, sintático ou semântico), o compilador lista 
 | `testes/` | `validos/`, `erros_lexicos/`, `erros_sintaticos/`, `erros_semanticos/` e `alvo_nao_suportado/`. |
 | `saidas/` | Saída do compilador para cada teste. |
 | `ferramentas/` | Só para testar: interpretador do Assembly e gerador de programas aleatórios. |
-| `entrega/` | Versão da **Prática 4**, sem código-alvo. Não é o TP final. |
+| `entrega/tp-final/` | Cópia de `lexico.l` e `sintatico.y` para a entrega; `make entrega` atualiza. |
+| `entrega/pratica4/` | Versão entregue na **Prática 4**, sem código-alvo, guardada sem mudanças. |
 
 ## Tabela de símbolos
 

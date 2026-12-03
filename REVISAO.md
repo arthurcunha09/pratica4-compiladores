@@ -6,10 +6,10 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 
 | Arquivo | Mudança |
 |---|---|
-| `sintatico.y` | agora contém **tudo**, como na sua versão de `entrega/`: gramática, semântica, tabela, quádruplas e o gerador de código-alvo (seção 6, nova). A gramática e as mensagens de erro não mudaram. |
+| `sintatico.y` | agora contém **tudo**, como na sua versão da Prática 4: gramática, semântica, tabela, quádruplas e o gerador de código-alvo (seção 6, nova). A gramática e as mensagens de erro não mudaram. |
 | `lexico.l` | sem mudança |
 | `tabela.*`, `codigo.*`, `tipos.h` | saíram: viraram as seções 4 e 5 do `sintatico.y` (continuam no histórico do git) |
-| `Makefile` | compila só os dois arquivos; novos alvos `programas`, `saidas` e `verificar` |
+| `Makefile` | compila só os dois arquivos; novos alvos `programas`, `saidas`, `verificar` e `entrega` |
 | `programas/` | novo: 18 casos dos 3 problemas e do extra |
 | `saidas/programas/` | novo: `.tac`, `.asm` e saída do compilador de cada caso |
 | `saidas/*.txt` | os testes válidos ganharam a seção do Assembly no fim; o resto é igual |
@@ -19,7 +19,8 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 | `TESTES_E_DECISOES.md` | novo: o que foi testado e por que cada decisão |
 | `APRESENTACAO.md` | novo: roteiro e perguntas prováveis |
 | `README.md` | atualizado |
-| `entrega/` | **intocada**: é a sua versão da Prática 4, sem código-alvo |
+| `entrega/pratica4/` | a sua versão da Prática 4, só mudou de pasta (antes ficava direto em `entrega/`) |
+| `entrega/tp-final/` | novo: cópia de `lexico.l` e `sintatico.y` (`make entrega` atualiza) |
 
 ## Mudanças no código que já existia
 
@@ -41,5 +42,4 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 
 ## Decisões em que vale a sua opinião
 
-- O que fazer com `entrega/`: hoje guarda a versão **antiga**, e o nome pode confundir na hora de entregar.
 - Entregar o relatório em PDF ou em Markdown.

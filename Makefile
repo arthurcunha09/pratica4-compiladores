@@ -26,8 +26,13 @@ saidas: compilador programas
 verificar: programas
 	python3 ferramentas/simular.py programas/*.txt
 
+# copia os dois arquivos-fonte para a pasta de entrega do TP final
+entrega: lexico.l sintatico.y
+	@mkdir -p entrega/tp-final
+	cp lexico.l sintatico.y entrega/tp-final/
+
 clean:
 	rm -f compilador sintatico.tab.c sintatico.tab.h lex.yy.c
 	rm -f testes/*/*.tac testes/*/*.asm programas/*.tac programas/*.asm
 
-.PHONY: testes programas saidas verificar clean
+.PHONY: testes programas saidas verificar entrega clean
