@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "codigo.h"
+#include "tabela.h"
 
 /*
  * Convencao das quadruplas (op, arg1, arg2, result):
@@ -26,6 +27,7 @@ static int nquads = 0, cap = 0;
 
 static int cont_temp = 0;
 static int cont_rotulo = 0;
+static const char *funcao_atual = NULL;
 
 static char *dup(const char *s) { return s ? strdup(s) : NULL; }
 
@@ -34,13 +36,14 @@ void emitir(const char *op, const char *arg1, const char *arg2, const char *resu
         cap = cap ? 2 * cap : 64;
         quads = realloc(quads, cap * sizeof(Quadrupla));
     }
-    Quadrupla q = { dup(op), dup(arg1), dup(arg2), dup(result) };
+    Quadrupla q = { dup(op), dup(arg1), dup(arg2), dup(result), dup(funcao_atual) };
     quads[nquads++] = q;
 }
 
 char *novo_temp(void) {
     char buf[16];
-    snprintf(buf, sizeof buf, "t%d", ++cont_temp);
+    /* 't1' tambem e um nome valido de variavel: pula os que estao em uso */
+    do snprintf(buf, sizeof buf, "t%d", ++cont_temp); while (ts_buscar(buf));
     return strdup(buf);
 }
 
@@ -50,6 +53,10 @@ char *novo_rotulo(void) {
     return strdup(buf);
 }
 
+void ci_funcao_atual(const char *nome) { funcao_atual = nome; }
+int ci_total(void) { return nquads; }
+const Quadrupla *ci_quadrupla(int i) { return &quads[i]; }
+
 static const char *c(const char *s) { return s ? s : "-"; }
 
 static int eh_op_binario(const char *op) {
@@ -58,7 +65,7 @@ static int eh_op_binario(const char *op) {
     return 0;
 }
 
-static void imprimir_instrucao(FILE *f, Quadrupla *q) {
+void ci_imprimir_instrucao(FILE *f, const Quadrupla *q) {
     const char *op = q->op;
     if (strcmp(op, "func") == 0)           fprintf(f, "\n%s:\n", q->result);
     else if (strcmp(op, "label") == 0)     fprintf(f, "%s:\n", q->result);
@@ -77,7 +84,7 @@ static void imprimir_instrucao(FILE *f, Quadrupla *q) {
 }
 
 void ci_imprimir_texto(FILE *f) {
-    for (int i = 0; i < nquads; i++) imprimir_instrucao(f, &quads[i]);
+    for (int i = 0; i < nquads; i++) ci_imprimir_instrucao(f, &quads[i]);
 }
 
 void ci_imprimir_quadruplas(FILE *f) {

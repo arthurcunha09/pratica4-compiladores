@@ -40,6 +40,10 @@ Simbolo *ts_inserir(const char *nome, Categoria cat, Tipo tipo,
                     const char *escopo, int linha);
 Simbolo *ts_inserir_global(const char *nome, Categoria cat, Tipo tipo, int linha);
 
+/* Percorre todos os simbolos ja declarados, na ordem de declaracao. */
+int ts_total(void);
+const Simbolo *ts_registrado(int i);
+
 /* Lista todos os simbolos ja declarados (inclusive de escopos fechados). */
 void ts_imprimir(void);
 

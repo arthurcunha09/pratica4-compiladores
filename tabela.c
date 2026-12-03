@@ -82,7 +82,8 @@ static Simbolo *novo_simbolo(const char *nome, Categoria cat, Tipo tipo,
     s->escopo = strdup(escopo);
     s->nivel = nivel;
     s->linha = linha;
-    if (nregistro < MAX_SIMBOLOS) registro[nregistro++] = s;
+    if (nregistro >= MAX_SIMBOLOS) { fprintf(stderr, "simbolos demais\n"); exit(1); }
+    registro[nregistro++] = s;
     return s;
 }
 
@@ -100,6 +101,9 @@ Simbolo *ts_inserir_global(const char *nome, Categoria cat, Tipo tipo, int linha
     pilha[0] = s;
     return s;
 }
+
+int ts_total(void) { return nregistro; }
+const Simbolo *ts_registrado(int i) { return registro[i]; }
 
 void ts_imprimir(void) {
     printf("%-16s %-11s %-7s %-18s %-5s %-6s %s\n",
