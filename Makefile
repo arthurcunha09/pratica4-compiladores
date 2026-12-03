@@ -26,10 +26,11 @@ saidas: compilador programas
 verificar: programas
 	python3 ferramentas/simular.py programas/*.txt
 
-# copia os dois arquivos-fonte para a pasta de entrega do TP final
+# copia os fontes para a pasta de entrega e monta entrega/tp-final.zip
 entrega: lexico.l sintatico.y
 	@mkdir -p entrega/tp-final
 	cp lexico.l sintatico.y entrega/tp-final/
+	python3 ferramentas/montar_entrega.py
 
 clean:
 	rm -f compilador sintatico.tab.c sintatico.tab.h lex.yy.c

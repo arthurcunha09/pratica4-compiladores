@@ -12,6 +12,9 @@ lex.yy.c
 !saidas/programas/*.asm
 __pycache__/
 
+# pacote de entrega (make entrega)
+*.zip
+
 # Google Drive / sistema
 desktop.ini
 .DS_Store

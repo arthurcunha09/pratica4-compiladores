@@ -2,9 +2,10 @@
 
 Compilador em Flex + Bison que traduz a nossa linguagem até o Assembly da máquina hipotética da disciplina: análise léxica, sintática e semântica, **quádruplas** e **código-alvo**.
 
-- [`relatorio/relatorio.md`](relatorio/relatorio.md) – relatório técnico da entrega
+- [`relatorio/relatorio.md`](relatorio/relatorio.md) – relatório técnico da entrega ([PDF](relatorio/relatorio.pdf))
 - [`TESTES_E_DECISOES.md`](TESTES_E_DECISOES.md) – o que foi testado e por que cada decisão
 - [`APRESENTACAO.md`](APRESENTACAO.md) – roteiro da apresentação
+- [`ESTUDO.md`](ESTUDO.md) – a geração de código-alvo passo a passo e um simulado
 - [`REVISAO.md`](REVISAO.md) – o que mudou desde a Prática 4
 
 Grupo: Vinicius Niquini e Arthur Cunha
@@ -19,7 +20,7 @@ make programas                        # compila os problemas do TP para saidas/p
 make verificar                        # confere os resultados num interpretador próprio (Python 3)
 make testes                           # roda todos os programas de testes/
 make saidas                           # regrava saidas/
-make entrega                          # copia os fontes para entrega/tp-final/
+make entrega                          # copia os fontes e monta entrega/tp-final.zip (Python 3)
 make clean
 ```
 
@@ -46,7 +47,7 @@ Se houver qualquer erro (léxico, sintático ou semântico), o compilador lista 
 | `testes/` | `validos/`, `erros_lexicos/`, `erros_sintaticos/`, `erros_semanticos/` e `alvo_nao_suportado/`. |
 | `saidas/` | Saída do compilador para cada teste. |
 | `ferramentas/` | Só para testar: interpretador do Assembly e gerador de programas aleatórios. |
-| `entrega/tp-final/` | Cópia de `lexico.l` e `sintatico.y` para a entrega; `make entrega` atualiza. |
+| `entrega/tp-final/` | Cópia de `lexico.l` e `sintatico.y` para a entrega. `make entrega` atualiza e monta `entrega/tp-final.zip` com tudo. |
 | `entrega/pratica4/` | Versão entregue na **Prática 4**, sem código-alvo, guardada sem mudanças. |
 
 ## Tabela de símbolos
@@ -196,7 +197,7 @@ Resumo; os detalhes estão na seção 4 do relatório.
 
 | Pasta | Conteúdo |
 |---|---|
-| `validos/` | exemplo do enunciado, programa completo do TP I, recursão (fatorial), escopos de bloco, conversões de tipo, chamada usada como comando |
+| `validos/` | exemplo do enunciado, programa completo do TP I, recursão (fatorial), escopos de bloco, conversões de tipo, chamada usada como comando, *spill* de registradores, argumentos trocados |
 | `alvo_nao_suportado/` | programas corretos que geram `.tac`, mas não `.asm` |
 | `erros_lexicos/` | do TP I |
 | `erros_sintaticos/` | do TP I |
