@@ -2,6 +2,8 @@
 
 Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado para a `main`.
 
+**Revise pelo pull request:** https://github.com/arthurcunha09/pratica4-compiladores/pull/1 (aba *Files changed*; comentários direto nas linhas; no fim, *Review changes*).
+
 ## O que mudou, arquivo por arquivo
 
 | Arquivo | Mudança |
