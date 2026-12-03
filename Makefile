@@ -1,11 +1,10 @@
 CC     = gcc
 CFLAGS = -Wall -Wno-unused-function
-FONTES = sintatico.tab.c lex.yy.c tabela.c codigo.c alvo.c
 
-compilador: lexico.l sintatico.y tabela.c tabela.h codigo.c codigo.h alvo.c alvo.h tipos.h
+compilador: lexico.l sintatico.y
 	bison -d sintatico.y
 	flex lexico.l
-	$(CC) $(CFLAGS) $(FONTES) -o compilador
+	$(CC) $(CFLAGS) sintatico.tab.c lex.yy.c -o compilador
 
 testes: compilador
 	@for f in testes/*/*.txt; do echo "===== $$f"; ./compilador $$f; echo; done
