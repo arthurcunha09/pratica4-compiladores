@@ -1,13 +1,14 @@
 # Trabalho Prático Compiladores – Parte II: relatório técnico
 
 **Disciplina:** Compiladores I (UFOP) · **Grupo:** Vinicius Niquini e Arthur Cunha
+
 **Repositório:** https://github.com/arthurcunha09/pratica4-compiladores
 
 O compilador lê um programa na nossa linguagem e faz, sozinho, todas as etapas: análise léxica, sintática e semântica, código intermediário (quádruplas) e código-alvo (Assembly). O simulador do Moodle só executa o `.asm` pronto.
 
 ```
-programa.txt → Flex → Bison + ações semânticas → quádruplas → gerador de código-alvo → programa.asm → simulador
-                                                  (programa.tac)
+programa.txt  →  Flex (tokens)  →  Bison + ações semânticas  →  quádruplas (programa.tac)
+              →  gerador de código-alvo  →  programa.asm  →  simulador do Moodle
 ```
 
 Tudo está em **dois arquivos-fonte**: `lexico.l` e `sintatico.y`.
@@ -268,7 +269,7 @@ Duas estruturas, como nos slides:
 3. um registrador **vazio** de R1 a R7;
 4. senão, o que exige **menos `ST`**.
 
-**Preservação ao reutilizar (*spill*):** antes de reutilizar um registrador, cada valor **vivo** que só está nele vai para a memória com `ST`. Se depois for preciso, volta com `LD`.
+**Preservação ao reutilizar (*spill*):** antes de reutilizar um registrador, cada valor **vivo** que só está nele vai para a memória com `ST`. Se depois for preciso, volta com `LD`. O teste `testes/validos/spill.txt` tem 8 variáveis vivas para 7 registradores e força esse caso (no simulador: `s = 36`, como esperado).
 
 **Fim de bloco básico** (antes de rótulo, desvio ou retorno): `descarregar` grava na memória os valores vivos que só estão em registrador, e os descritores são zerados. No começo de um bloco não se sabe de onde a execução veio, então a memória é o ponto de encontro.
 
