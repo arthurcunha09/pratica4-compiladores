@@ -1,0 +1,63 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     4      ()
+a                var local   int     principal          1     5      -
+b                var local   int     principal          1     6      -
+c                var local   int     principal          1     7      -
+d                var local   int     principal          1     8      -
+resultado        var local   int     principal          1     9      -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    a = 2
+    b = 3
+    c = 4
+    d = 5
+    t1 = a + b
+    t2 = t1 * c
+    t3 = t2 - d
+    resultado = t3
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          2                -          a
+2    =          3                -          b
+3    =          4                -          c
+4    =          5                -          d
+5    +          a                b          t1
+6    *          t1               c          t2
+7    -          t2               d          t3
+8    =          t3               -          resultado
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     a = 2
+    LD R1, #2
+;     b = 3
+    LD R2, #3
+;     c = 4
+    LD R3, #4
+;     d = 5
+    LD R4, #5
+;     t1 = a + b
+    ADD R5, R1, R2
+;     t2 = t1 * c
+    MUL R5, R5, R3
+;     t3 = t2 - d
+    SUB R5, R5, R4
+;     resultado = t3
+    ST a, R1
+    ST b, R2
+    ST c, R3
+    ST d, R4
+    ST resultado, R5
+    HALT
+
+Codigo intermediario salvo em saidas/programas/p1_expressao_caso1.tac
+Codigo-alvo salvo em saidas/programas/p1_expressao_caso1.asm

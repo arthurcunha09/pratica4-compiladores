@@ -1,0 +1,4 @@
+// sem principal nao ha por onde comecar a executar
+int dobrarValor(int x) {
+    return 2 * x;
+}

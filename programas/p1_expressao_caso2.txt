@@ -1,0 +1,12 @@
+// Problema 1 - expressao aritmetica: resultado = (a + b) * c - d
+// Caso 2: resultado negativo
+// Esperado: resultado = -8
+principal() {
+    int a = 1;
+    int b = 1;
+    int c = 1;
+    int d = 10;
+    int resultado;
+
+    resultado = (a + b) * c - d;
+}

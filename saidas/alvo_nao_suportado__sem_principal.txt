@@ -1,0 +1,23 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+x                parametro   int     dobrarValor        1     2      -
+dobrarValor      funcao      int     global             0     2      (int)
+
+===== Codigo intermediario (tres enderecos) =====
+
+dobrarValor:
+    t1 = 2 * x
+    return t1
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          dobrarValor
+1    *          2                x          t1
+2    return     t1               -          -
+
+Codigo intermediario salvo em testes/alvo_nao_suportado/sem_principal.tac
+AVISO: codigo-alvo nao gerado: o programa nao tem a funcao principal.

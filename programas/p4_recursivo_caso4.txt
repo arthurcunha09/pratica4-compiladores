@@ -1,0 +1,15 @@
+// Problema extra - fatorial recursivo
+// Caso 4: n = 5
+// Esperado: resultado = 120
+int calcularFatorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * calcularFatorial(n - 1);
+}
+
+principal() {
+    int resultado;
+
+    resultado = calcularFatorial(5);
+}

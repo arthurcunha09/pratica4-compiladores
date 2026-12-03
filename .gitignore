@@ -6,6 +6,14 @@ sintatico.tab.h
 lex.yy.c
 *.o
 *.tac
+*.asm
+# ... menos os dos problemas do TP, que fazem parte da entrega
+!saidas/programas/*.tac
+!saidas/programas/*.asm
+__pycache__/
+
+# pacote de entrega (make entrega)
+*.zip
 
 # Google Drive / sistema
 desktop.ini

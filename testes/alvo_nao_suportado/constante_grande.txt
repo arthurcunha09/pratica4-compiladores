@@ -1,0 +1,4 @@
+// 3000000000 nao cabe nos 32 bits da maquina
+principal() {
+    int x = 3000000000;
+}

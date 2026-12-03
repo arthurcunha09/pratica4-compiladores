@@ -1,0 +1,75 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     4      ()
+n                var local   int     principal          1     5      -
+i                var local   int     principal          1     6      -
+resultado        var local   int     principal          1     7      -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    n = 12
+    i = 2
+    resultado = 1
+L1:
+    ifFalse i <= n goto L2
+    t1 = resultado * i
+    resultado = t1
+    t2 = i + 1
+    i = t2
+    goto L1
+L2:
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          12               -          n
+2    =          2                -          i
+3    =          1                -          resultado
+4    label      -                -          L1
+5    ifFalse<=  i                n          L2
+6    *          resultado        i          t1
+7    =          t1               -          resultado
+8    +          i                1          t2
+9    =          t2               -          i
+10   goto       -                -          L1
+11   label      -                -          L2
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     n = 12
+    LD R1, #12
+;     i = 2
+    LD R2, #2
+;     resultado = 1
+    LD R3, #1
+    ST n, R1
+    ST i, R2
+    ST resultado, R3
+L1:
+;     ifFalse i <= n goto L2
+    LD R1, i
+    LD R2, n
+    SUB R3, R1, R2
+    BGTZ R3, L2
+;     t1 = resultado * i
+    LD R1, resultado
+    LD R2, i
+    MUL R1, R1, R2
+;     resultado = t1
+;     t2 = i + 1
+    ADD R2, R2, #1
+;     i = t2
+;     goto L1
+    ST i, R2
+    ST resultado, R1
+    BR L1
+L2:
+    HALT
+
+Codigo intermediario salvo em saidas/programas/p3_fatorial_caso4.tac
+Codigo-alvo salvo em saidas/programas/p3_fatorial_caso4.asm

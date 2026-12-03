@@ -1,0 +1,15 @@
+// Problema extra - fatorial recursivo
+// Caso 5: maior fatorial que cabe em 32 bits
+// Esperado: resultado = 479001600
+int calcularFatorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * calcularFatorial(n - 1);
+}
+
+principal() {
+    int resultado;
+
+    resultado = calcularFatorial(12);
+}

@@ -1,0 +1,26 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     2      ()
+nota             var local   int     principal          1     3      -
+passou           var local   bool    principal          1     4      -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    nota = 7
+    t1 = nota >= 6
+    passou = t1
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          7                -          nota
+2    >=         nota             6          t1
+3    =          t1               -          passou
+
+Codigo intermediario salvo em testes/alvo_nao_suportado/comparacao_como_valor.tac
+AVISO: codigo-alvo nao gerado: tipo bool nao suportado no codigo-alvo ('passou', linha 4).

@@ -1,0 +1,23 @@
+// Problema 2 - maior de tres numeros
+// Caso 1: exemplo do enunciado
+// Esperado: maior = 12
+principal() {
+    int a = 7;
+    int b = 12;
+    int c = 5;
+    int maior;
+
+    if (a >= b) {
+        if (a >= c) {
+            maior = a;
+        } else {
+            maior = c;
+        }
+    } else {
+        if (b >= c) {
+            maior = b;
+        } else {
+            maior = c;
+        }
+    }
+}

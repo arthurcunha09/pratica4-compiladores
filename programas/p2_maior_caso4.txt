@@ -1,0 +1,23 @@
+// Problema 2 - maior de tres numeros
+// Caso 4: todos negativos, o maior e o ultimo
+// Esperado: maior = -1
+principal() {
+    int a = -8;
+    int b = -3;
+    int c = -1;
+    int maior;
+
+    if (a >= b) {
+        if (a >= c) {
+            maior = a;
+        } else {
+            maior = c;
+        }
+    } else {
+        if (b >= c) {
+            maior = b;
+        } else {
+            maior = c;
+        }
+    }
+}

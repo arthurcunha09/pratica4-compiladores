@@ -1,0 +1,23 @@
+// Problema 2 - maior de tres numeros
+// Caso 3: fronteira: os tres sao iguais
+// Esperado: maior = 5
+principal() {
+    int a = 5;
+    int b = 5;
+    int c = 5;
+    int maior;
+
+    if (a >= b) {
+        if (a >= c) {
+            maior = a;
+        } else {
+            maior = c;
+        }
+    } else {
+        if (b >= c) {
+            maior = b;
+        } else {
+            maior = c;
+        }
+    }
+}

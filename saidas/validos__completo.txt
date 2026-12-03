@@ -109,3 +109,6 @@ N    op         arg1             arg2       result
 38   call       calcularMedia    2          t11
 39   =          t11              -          MEDIA
 40   call       exibirResultado  0          t12
+
+Codigo intermediario salvo em testes/validos/completo.tac
+AVISO: codigo-alvo nao gerado: tipo float nao suportado no codigo-alvo ('MEDIA', linha 3).
