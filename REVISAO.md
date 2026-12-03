@@ -46,4 +46,4 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 
 ## Decisões em que vale a sua opinião
 
-- O relatório está em PDF para a entrega. Se mudar o `relatorio.md`, o PDF precisa ser gerado de novo.
+- O relatório está em PDF para a entrega. Se mudar o `relatorio.md`, o PDF precisa ser gerado de novo: `python ferramentas/gerar_pdf.py` (Windows, com Edge e `gh`), e depois `make entrega`.

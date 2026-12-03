@@ -21,7 +21,7 @@ destino = 'entrega/tp-final.zip'
 versionados = subprocess.run(['git', 'ls-files', '--'] + PASTAS,
                              capture_output=True, text=True, check=True).stdout.split()
 for f in versionados:
-    if not f.endswith('montar_entrega.py'):
+    if not f.endswith(('montar_entrega.py', 'gerar_pdf.py')):
         ARQUIVOS[f] = f
 
 with zipfile.ZipFile(destino, 'w', zipfile.ZIP_DEFLATED) as z:
