@@ -1,0 +1,110 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     4      ()
+a                var local   int     principal          1     5      -
+b                var local   int     principal          1     6      -
+c                var local   int     principal          1     7      -
+maior            var local   int     principal          1     8      -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    a = 30
+    b = 2
+    c = 30
+    ifFalse a >= b goto L1
+    ifFalse a >= c goto L2
+    maior = a
+    goto L3
+L2:
+    maior = c
+L3:
+    goto L4
+L1:
+    ifFalse b >= c goto L5
+    maior = b
+    goto L6
+L5:
+    maior = c
+L6:
+L4:
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          30               -          a
+2    =          2                -          b
+3    =          30               -          c
+4    ifFalse>=  a                b          L1
+5    ifFalse>=  a                c          L2
+6    =          a                -          maior
+7    goto       -                -          L3
+8    label      -                -          L2
+9    =          c                -          maior
+10   label      -                -          L3
+11   goto       -                -          L4
+12   label      -                -          L1
+13   ifFalse>=  b                c          L5
+14   =          b                -          maior
+15   goto       -                -          L6
+16   label      -                -          L5
+17   =          c                -          maior
+18   label      -                -          L6
+19   label      -                -          L4
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     a = 30
+    LD R1, #30
+;     b = 2
+    LD R2, #2
+;     c = 30
+    LD R3, #30
+;     ifFalse a >= b goto L1
+    ST a, R1
+    ST b, R2
+    ST c, R3
+    SUB R4, R1, R2
+    BLTZ R4, L1
+;     ifFalse a >= c goto L2
+    LD R1, a
+    LD R2, c
+    SUB R3, R1, R2
+    BLTZ R3, L2
+;     maior = a
+    LD R1, a
+;     goto L3
+    ST maior, R1
+    BR L3
+L2:
+;     maior = c
+    LD R1, c
+    ST maior, R1
+L3:
+;     goto L4
+    BR L4
+L1:
+;     ifFalse b >= c goto L5
+    LD R1, b
+    LD R2, c
+    SUB R3, R1, R2
+    BLTZ R3, L5
+;     maior = b
+    LD R1, b
+;     goto L6
+    ST maior, R1
+    BR L6
+L5:
+;     maior = c
+    LD R1, c
+    ST maior, R1
+L6:
+L4:
+    HALT
+
+Codigo intermediario salvo em saidas/programas/p2_maior_caso5.tac
+Codigo-alvo salvo em saidas/programas/p2_maior_caso5.asm

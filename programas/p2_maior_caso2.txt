@@ -1,0 +1,23 @@
+// Problema 2 - maior de tres numeros
+// Caso 2: fronteira: os dois maiores sao iguais
+// Esperado: maior = 9
+principal() {
+    int a = 9;
+    int b = 9;
+    int c = 4;
+    int maior;
+
+    if (a >= b) {
+        if (a >= c) {
+            maior = a;
+        } else {
+            maior = c;
+        }
+    } else {
+        if (b >= c) {
+            maior = b;
+        } else {
+            maior = c;
+        }
+    }
+}

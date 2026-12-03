@@ -1,0 +1,12 @@
+// Problema 1 - expressao aritmetica: resultado = (a + b) * c - d
+// Caso 3: soma nula e operando negativo
+// Esperado: resultado = 0
+principal() {
+    int a = -4;
+    int b = 4;
+    int c = 9;
+    int d = 0;
+    int resultado;
+
+    resultado = (a + b) * c - d;
+}
