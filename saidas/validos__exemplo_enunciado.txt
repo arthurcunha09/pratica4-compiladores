@@ -61,3 +61,57 @@ N    op         arg1             arg2       result
 18   =          t4               -          x
 19   goto       -                -          L2
 20   label      -                -          L3
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     x = 10
+    LD R1, #10
+;     y = 20
+    LD R2, #20
+;     param x
+;     param y
+;     t2 = call calcularSoma, 2
+    ST x, R1
+    ST y, R2
+    PUSH R1
+    PUSH R2
+    POP R2
+    POP R1
+    CALL calcularSoma
+;     SOMA = t2
+;     ifFalse SOMA > 20 goto L1
+    ST SOMA, R0
+    SUB R1, R0, #20
+    BLEZ R1, L1
+;     t3 = x + 1
+    LD R1, x
+    ADD R1, R1, #1
+;     x = t3
+    ST x, R1
+L1:
+L2:
+;     ifFalse x < SOMA goto L3
+    LD R1, x
+    LD R2, SOMA
+    SUB R3, R1, R2
+    BGEZ R3, L3
+;     t4 = x + 1
+    LD R1, x
+    ADD R1, R1, #1
+;     x = t4
+;     goto L2
+    ST x, R1
+    BR L2
+L3:
+    HALT
+
+calcularSoma:
+;     t1 = a + b
+    ADD R1, R1, R2
+;     resultado = t1
+;     return resultado
+    MOV R0, R1
+    RET
+
+Codigo intermediario salvo em testes/validos/exemplo_enunciado.tac
+Codigo-alvo salvo em testes/validos/exemplo_enunciado.asm
