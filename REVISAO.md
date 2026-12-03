@@ -15,9 +15,11 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 | `saidas/*.txt` | os testes válidos ganharam a seção do Assembly no fim; o resto é igual |
 | `testes/alvo_nao_suportado/` | novo: 3 programas corretos que só geram `.tac` |
 | `ferramentas/` | novo, só para testar: interpretador do Assembly e gerador de programas aleatórios (Python) |
-| `relatorio/relatorio.md` | novo: as 7 seções pedidas |
+| `relatorio/` | novo: relatório com as 7 seções pedidas, em Markdown e PDF |
+| `testes/validos/` | novos: `spill.txt` e `troca_de_argumentos.txt` |
 | `TESTES_E_DECISOES.md` | novo: o que foi testado e por que cada decisão |
 | `APRESENTACAO.md` | novo: roteiro e perguntas prováveis |
+| `ESTUDO.md` | novo: a seção 6 passo a passo e um simulado com respostas |
 | `README.md` | atualizado |
 | `entrega/pratica4/` | a sua versão da Prática 4, só mudou de pasta (antes ficava direto em `entrega/`) |
 | `entrega/tp-final/` | novo: cópia de `lexico.l` e `sintatico.y` (`make entrega` atualiza) |
@@ -42,4 +44,4 @@ Branch `tp-final`, criada a partir do seu commit `39f0e8f`. Nada foi enviado par
 
 ## Decisões em que vale a sua opinião
 
-- Entregar o relatório em PDF ou em Markdown.
+- O relatório está em PDF para a entrega. Se mudar o `relatorio.md`, o PDF precisa ser gerado de novo.
