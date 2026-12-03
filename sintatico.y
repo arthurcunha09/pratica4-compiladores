@@ -18,6 +18,7 @@ void yyerror(const char *s);
 #include "tipos.h"
 #include "tabela.h"
 #include "codigo.h"
+#include "alvo.h"
 
 /* valor de uma expressao */
 typedef struct {
@@ -91,7 +92,7 @@ void desvio_se_falso(Expr *cond, const char *rotulo, const char *comando);
 %left MENOR MAIOR MENOR_IGUAL MAIOR_IGUAL
 %left MAIS MENOS
 %left VEZES DIVIDIDO
-%right MENOS_UNARIO
+%precedence MENOS_UNARIO
 
 %start programa
 
@@ -273,6 +274,17 @@ void yyerror(const char *s) {
     num_erros++;
 }
 
+/* troca a extensao do nome do arquivo (so depois da ultima barra) */
+static char *trocar_extensao(const char *arquivo, const char *ext) {
+    size_t fim = strlen(arquivo);
+    for (size_t i = fim; i > 0 && arquivo[i-1] != '/' && arquivo[i-1] != '\\'; i--)
+        if (arquivo[i-1] == '.') { fim = i - 1; break; }
+    char *r = malloc(fim + strlen(ext) + 1);
+    memcpy(r, arquivo, fim);
+    strcpy(r + fim, ext);
+    return r;
+}
+
 /* uso: ./compilador programa.txt [saida.tac] */
 int main(int argc, char *argv[]) {
     if (argc > 1) {
@@ -301,13 +313,40 @@ int main(int argc, char *argv[]) {
     printf("\n===== Quadruplas =====\n");
     ci_imprimir_quadruplas(stdout);
 
-    if (argc > 2) {
-        FILE *f = fopen(argv[2], "w");
-        if (!f) { perror(argv[2]); return 1; }
-        ci_imprimir_texto(f);
-        fclose(f);
-        printf("\nCodigo intermediario salvo em %s\n", argv[2]);
+    /* arquivos de saida: <programa>.tac e <programa>.asm (ou ao lado de argv[2]) */
+    if (argc < 2) return 0;
+    const char *tac = argc > 2 ? argv[2] : trocar_extensao(argv[1], ".tac");
+    const char *alvo = trocar_extensao(tac, ".asm");
+    if (strcmp(tac, argv[1]) == 0 || strcmp(alvo, argv[1]) == 0 || strcmp(alvo, tac) == 0) {
+        fprintf(stderr, "o arquivo de saida sobrescreveria outro arquivo\n");
+        return 1;
     }
+
+    FILE *f = fopen(tac, "w");
+    if (!f) { perror(tac); return 1; }
+    ci_imprimir_texto(f);
+    fclose(f);
+
+    const char *motivo = alvo_motivo_nao_suportado();
+    if (motivo) {
+        printf("\nCodigo intermediario salvo em %s\n", tac);
+        printf("AVISO: codigo-alvo nao gerado: %s.\n", motivo);
+        return 0;
+    }
+
+    f = fopen(alvo, "w");
+    if (!f) { perror(alvo); return 1; }
+    alvo_gerar(f);
+    fclose(f);
+
+    printf("\n===== Codigo-alvo (Assembly) =====\n");
+    f = fopen(alvo, "r");
+    if (!f) { perror(alvo); return 1; }
+    for (int c; (c = fgetc(f)) != EOF; ) putchar(c);
+    fclose(f);
+
+    printf("\nCodigo intermediario salvo em %s\n", tac);
+    printf("Codigo-alvo salvo em %s\n", alvo);
     return 0;
 }
 
@@ -542,6 +581,7 @@ void iniciar_funcao(Tipo t, const char *nome) {
     func_tipo = t;
     func_nparams = 0;
     ts_abrir_escopo();              /* parametros + corpo */
+    ci_funcao_atual(func_nome);     /* so inicializacoes de globais ficam de fora */
     emitir("func", NULL, NULL, nome);
 }
 
@@ -570,6 +610,7 @@ void registrar_funcao(void) {
 
 void finalizar_funcao(void) {
     ts_fechar_escopo();
+    ci_funcao_atual(NULL);
 }
 
 void cmd_return(Expr *e) {

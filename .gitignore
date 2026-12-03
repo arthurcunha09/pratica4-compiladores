@@ -6,6 +6,7 @@ sintatico.tab.h
 lex.yy.c
 *.o
 *.tac
+*.asm
 
 # Google Drive / sistema
 desktop.ini

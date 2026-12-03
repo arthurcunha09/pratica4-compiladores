@@ -1,8 +1,8 @@
 CC     = gcc
 CFLAGS = -Wall -Wno-unused-function
-FONTES = sintatico.tab.c lex.yy.c tabela.c codigo.c
+FONTES = sintatico.tab.c lex.yy.c tabela.c codigo.c alvo.c
 
-compilador: lexico.l sintatico.y tabela.c tabela.h codigo.c codigo.h tipos.h
+compilador: lexico.l sintatico.y tabela.c tabela.h codigo.c codigo.h alvo.c alvo.h tipos.h
 	bison -d sintatico.y
 	flex lexico.l
 	$(CC) $(CFLAGS) $(FONTES) -o compilador
