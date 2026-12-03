@@ -1,0 +1,14 @@
+// os parametros chegam em R1 e R2 e sao passados adiante em ordem trocada
+// Esperado: r = 8
+int subtrairValores(int a, int b) {
+    return a - b;
+}
+
+int inverterSubtracao(int a, int b) {
+    return subtrairValores(b, a);
+}
+
+principal() {
+    int r;
+    r = inverterSubtracao(2, 10);
+}

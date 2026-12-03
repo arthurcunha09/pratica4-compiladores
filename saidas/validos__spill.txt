@@ -1,0 +1,106 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     3      ()
+a                var local   int     principal          1     4      -
+b                var local   int     principal          1     5      -
+c                var local   int     principal          1     6      -
+d                var local   int     principal          1     7      -
+e                var local   int     principal          1     8      -
+f                var local   int     principal          1     9      -
+g                var local   int     principal          1     10     -
+h                var local   int     principal          1     11     -
+s                var local   int     principal          1     12     -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    a = 1
+    b = 2
+    c = 3
+    d = 4
+    e = 5
+    f = 6
+    g = 7
+    h = 8
+    t1 = a + b
+    t2 = t1 + c
+    t3 = t2 + d
+    t4 = t3 + e
+    t5 = t4 + f
+    t6 = t5 + g
+    t7 = t6 + h
+    s = t7
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          1                -          a
+2    =          2                -          b
+3    =          3                -          c
+4    =          4                -          d
+5    =          5                -          e
+6    =          6                -          f
+7    =          7                -          g
+8    =          8                -          h
+9    +          a                b          t1
+10   +          t1               c          t2
+11   +          t2               d          t3
+12   +          t3               e          t4
+13   +          t4               f          t5
+14   +          t5               g          t6
+15   +          t6               h          t7
+16   =          t7               -          s
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     a = 1
+    LD R1, #1
+;     b = 2
+    LD R2, #2
+;     c = 3
+    LD R3, #3
+;     d = 4
+    LD R4, #4
+;     e = 5
+    LD R5, #5
+;     f = 6
+    LD R6, #6
+;     g = 7
+    LD R7, #7
+;     h = 8
+    ST a, R1
+    LD R1, #8
+;     t1 = a + b
+    ST h, R1
+    LD R1, a
+    ST c, R3
+    ADD R3, R1, R2
+;     t2 = t1 + c
+    LD R1, c
+    ADD R3, R3, R1
+;     t3 = t2 + d
+    ADD R3, R3, R4
+;     t4 = t3 + e
+    ADD R3, R3, R5
+;     t5 = t4 + f
+    ADD R3, R3, R6
+;     t6 = t5 + g
+    ADD R3, R3, R7
+;     t7 = t6 + h
+    LD R1, h
+    ADD R3, R3, R1
+;     s = t7
+    ST b, R2
+    ST d, R4
+    ST e, R5
+    ST f, R6
+    ST g, R7
+    ST s, R3
+    HALT
+
+Codigo intermediario salvo em testes/validos/spill.tac
+Codigo-alvo salvo em testes/validos/spill.asm

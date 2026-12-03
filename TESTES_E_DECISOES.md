@@ -9,7 +9,9 @@ Registro do que foi testado, onde foi testado e por que cada decisão foi tomada
 | Teste | Onde rodou | Resultado |
 |---|---|---|
 | 18 casos dos 4 problemas | **simulador do Moodle** | 18 corretos |
-| `exemplo_enunciado.txt` | **simulador do Moodle** | x = 30, y = 20, SOMA = 30, como esperado |
+| `validos/exemplo_enunciado.txt` | **simulador do Moodle** | x = 30, y = 20, SOMA = 30, como esperado |
+| `validos/spill.txt` (8 variáveis vivas, 7 registradores) | **simulador do Moodle** | s = 36, como esperado |
+| `validos/troca_de_argumentos.txt` | **simulador do Moodle** | r = 8, como esperado |
 | 18 casos dos 4 problemas (`make verificar`) | interpretador próprio | 18 corretos, com os mesmos valores do simulador |
 | 27 testes da Prática 4 | compilador | as 27 saídas antigas continuam iguais; só há linhas novas no fim dos válidos |
 | 3 testes novos do que o código-alvo não suporta | compilador | o aviso esperado, com `.tac` e sem `.asm` |
@@ -48,7 +50,7 @@ Cada `.asm` de `saidas/programas/` foi executado sem edição, com a *Memória i
 
 | Pasta de `testes/` | Quantidade | O que cobre |
 |---|---|---|
-| `validos/` | 6 | exemplo do enunciado, programa completo, recursão, escopos, conversões, chamada como comando |
+| `validos/` | 8 | exemplo do enunciado, programa completo, recursão, escopos, conversões, chamada como comando, *spill*, argumentos trocados |
 | `erros_lexicos/` | 5 | caractere inválido, identificadores fora da convenção, string aberta |
 | `erros_sintaticos/` | 5 | falta de `;`, parêntese aberto, `if` sem chaves, global e local no lugar errado |
 | `erros_semanticos/` | 11 | declarações, tipos, chamadas, `return`, condições, escopos |
