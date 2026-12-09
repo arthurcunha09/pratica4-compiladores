@@ -25,3 +25,20 @@ N    op         arg1             arg2       result
 2    func       -                -          principal
 3    param      1                -          -
 4    call       exibirResultado  1          t1
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     param 1
+;     t1 = call exibirResultado, 1
+    LD R1, #1
+    PUSH R1
+    POP R1
+    CALL exibirResultado
+    HALT
+
+exibirResultado:
+;     copia = v
+    RET
+
+Codigo intermediario salvo em testes/validos/chamada_como_comando.tac
+Codigo-alvo salvo em testes/validos/chamada_como_comando.asm

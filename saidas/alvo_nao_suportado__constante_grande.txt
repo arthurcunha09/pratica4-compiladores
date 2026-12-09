@@ -1,0 +1,21 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+principal        funcao      void    global             0     2      ()
+x                var local   int     principal          1     3      -
+
+===== Codigo intermediario (tres enderecos) =====
+
+principal:
+    x = 3000000000
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          principal
+1    =          3000000000       -          x
+
+Codigo intermediario salvo em testes/alvo_nao_suportado/constante_grande.tac
+AVISO: codigo-alvo nao gerado: constante 3000000000 nao cabe em 32 bits.

@@ -1,0 +1,12 @@
+// Problema 1 - expressao aritmetica: resultado = (a + b) * c - d
+// Caso 1: exemplo do enunciado
+// Esperado: resultado = 15
+principal() {
+    int a = 2;
+    int b = 3;
+    int c = 4;
+    int d = 5;
+    int resultado;
+
+    resultado = (a + b) * c - d;
+}

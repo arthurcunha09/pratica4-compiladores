@@ -73,3 +73,6 @@ N    op         arg1             arg2       result
 23   minus      nota1            -          t8
 24   =          t8               -          nota1
 25   label      -                -          L2
+
+Codigo intermediario salvo em testes/validos/tipos_conversao.tac
+AVISO: codigo-alvo nao gerado: tipo float nao suportado no codigo-alvo ('MEDIA', linha 2).

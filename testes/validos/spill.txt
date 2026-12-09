@@ -1,0 +1,14 @@
+// mais valores vivos do que registradores: o compilador precisa de spill
+// Esperado: s = 36
+principal() {
+    int a = 1;
+    int b = 2;
+    int c = 3;
+    int d = 4;
+    int e = 5;
+    int f = 6;
+    int g = 7;
+    int h = 8;
+    int s;
+    s = a + b + c + d + e + f + g + h;
+}

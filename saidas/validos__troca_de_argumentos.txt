@@ -1,0 +1,86 @@
+Analise lexica concluida.
+Analise sintatica concluida.
+Analise semantica concluida.
+
+===== Tabela de simbolos =====
+Nome             Categoria   Tipo    Escopo             Nivel Linha  Parametros
+a                parametro   int     subtrairValores    1     3      -
+b                parametro   int     subtrairValores    1     3      -
+subtrairValores  funcao      int     global             0     3      (int, int)
+a                parametro   int     inverterSubtracao  1     7      -
+b                parametro   int     inverterSubtracao  1     7      -
+inverterSubtracao funcao      int     global             0     7      (int, int)
+principal        funcao      void    global             0     11     ()
+r                var local   int     principal          1     12     -
+
+===== Codigo intermediario (tres enderecos) =====
+
+subtrairValores:
+    t1 = a - b
+    return t1
+
+inverterSubtracao:
+    param b
+    param a
+    t2 = call subtrairValores, 2
+    return t2
+
+principal:
+    param 2
+    param 10
+    t3 = call inverterSubtracao, 2
+    r = t3
+
+===== Quadruplas =====
+N    op         arg1             arg2       result
+0    func       -                -          subtrairValores
+1    -          a                b          t1
+2    return     t1               -          -
+3    func       -                -          inverterSubtracao
+4    param      b                -          -
+5    param      a                -          -
+6    call       subtrairValores  2          t2
+7    return     t2               -          -
+8    func       -                -          principal
+9    param      2                -          -
+10   param      10               -          -
+11   call       inverterSubtracao 2          t3
+12   =          t3               -          r
+
+===== Codigo-alvo (Assembly) =====
+principal:
+;     param 2
+;     param 10
+;     t3 = call inverterSubtracao, 2
+    LD R1, #2
+    PUSH R1
+    LD R1, #10
+    PUSH R1
+    POP R2
+    POP R1
+    CALL inverterSubtracao
+;     r = t3
+    ST r, R0
+    HALT
+
+subtrairValores:
+;     t1 = a - b
+    SUB R1, R1, R2
+;     return t1
+    MOV R0, R1
+    RET
+
+inverterSubtracao:
+;     param b
+;     param a
+;     t2 = call subtrairValores, 2
+    PUSH R2
+    PUSH R1
+    POP R2
+    POP R1
+    CALL subtrairValores
+;     return t2
+    RET
+
+Codigo intermediario salvo em testes/validos/troca_de_argumentos.tac
+Codigo-alvo salvo em testes/validos/troca_de_argumentos.asm

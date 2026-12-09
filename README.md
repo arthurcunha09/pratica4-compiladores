@@ -1,32 +1,54 @@
-# Atividade Prática IV – Compiladores
+# Trabalho Prático Final – Compiladores I (UFOP)
 
-Extensão do compilador do TP I (Flex + Bison) com **análise semântica** e **geração de código intermediário de três endereços**, armazenado internamente como **quádruplas**.
+Compilador em Flex + Bison que traduz a nossa linguagem até o Assembly da máquina hipotética da disciplina: análise léxica, sintática e semântica, **quádruplas** e **código-alvo**.
+
+- [`relatorio/relatorio.md`](relatorio/relatorio.md) – relatório técnico da entrega ([PDF](relatorio/relatorio.pdf))
+- [`TESTES_E_DECISOES.md`](TESTES_E_DECISOES.md) – o que foi testado e por que cada decisão
+- [`APRESENTACAO.md`](APRESENTACAO.md) – roteiro da apresentação
+- [`ESTUDO.md`](ESTUDO.md) – a geração de código-alvo passo a passo e um simulado
+- [`REVISAO.md`](REVISAO.md) – o que mudou desde a Prática 4
 
 Grupo: Vinicius Niquini e Arthur Cunha
 
 ## Como compilar e executar
 
 ```bash
-make                                  # gera ./compilador
-./compilador programa.txt             # análise + tabela de símbolos + código + quádruplas
-./compilador programa.txt saida.tac   # também salva o código de três endereços em arquivo
+make                                  # gera ./compilador (precisa de gcc, flex e bison)
+./compilador programa.txt             # mostra todas as etapas; grava programa.tac e programa.asm
+./compilador programa.txt saida.tac   # grava saida.tac e saida.asm
+make programas                        # compila os problemas do TP para saidas/programas/
+make verificar                        # confere os resultados num interpretador próprio (Python 3)
 make testes                           # roda todos os programas de testes/
+make saidas                           # regrava saidas/
+make entrega                          # copia os fontes e monta entrega/tp-final.zip (Python 3)
 make clean
 ```
 
-Se houver qualquer erro (léxico, sintático ou semântico), o compilador lista todos e **não** gera o código intermediário.
+Sem `make`:
+
+```bash
+bison -d sintatico.y
+flex lexico.l
+gcc sintatico.tab.c lex.yy.c -o compilador
+```
+
+Para executar o `.asm`: no simulador do Moodle, **Abrir .asm** → apagar a *Memória inicial* → **Executar**.
+
+Se houver qualquer erro (léxico, sintático ou semântico), o compilador lista todos e **não** gera nenhum arquivo. Um programa correto com algo que o código-alvo não suporta (por exemplo, `float`) gera só o `.tac`, com um aviso.
 
 ## Arquivos
 
 | Arquivo | Papel |
 |---|---|
-| `lexico.l` | Analisador léxico do TP I. Única mudança: identificadores e literais agora enviam o lexema ao Bison (`yylval.str`). |
-| `sintatico.y` | Gramática do TP I + análise semântica e geração de código: as ações da gramática chamam as funções de verificação (tipos, declarações, chamadas, `return`, condições), definidas no fim do próprio arquivo. |
-| `tabela.c/.h` | Tabela de símbolos com pilha de escopos. |
-| `codigo.c/.h` | Quádruplas, `novo_temp()`, `novo_rotulo()` e impressão. |
-| `tipos.h` | Tipos da linguagem (`int`, `float`, `bool`, `string`). |
-| `testes/` | `validos/`, `erros_lexicos/`, `erros_sintaticos/` (do TP I) e `erros_semanticos/` (novos). |
+| `lexico.l` | Analisador léxico (Flex). |
+| `sintatico.y` | O resto do compilador (Bison), em 6 seções: gramática, programa principal, análise semântica, tabela de símbolos, código intermediário e código-alvo. |
+| `programas/` | Os 3 problemas obrigatórios e o extra, com 18 casos de teste. |
+| `saidas/programas/` | `.tac`, `.asm` e a saída do compilador de cada caso. |
+| `testes/` | `validos/`, `erros_lexicos/`, `erros_sintaticos/`, `erros_semanticos/` e `alvo_nao_suportado/`. |
 | `saidas/` | Saída do compilador para cada teste. |
+| `ferramentas/` | Só para testar: interpretador do Assembly e gerador de programas aleatórios. |
+| `entrega/tp-final/` | Cópia de `lexico.l` e `sintatico.y` para a entrega. `make entrega` atualiza e monta `entrega/tp-final.zip` com tudo. |
+| `entrega/pratica4/` | Versão entregue na **Prática 4**, sem código-alvo, guardada sem mudanças. |
 
 ## Tabela de símbolos
 
@@ -95,7 +117,7 @@ Campos não usados ficam vazios (mostrados como `-`).
 
 `op` é `char *` (e não `char`, como na sugestão do enunciado) porque operadores como `<=`, `ifFalse` e `param` têm mais de um caractere.
 
-Temporários (`t1`, `t2`, …) e rótulos (`L1`, `L2`, …) vêm de contadores globais. Como os desvios usam rótulos simbólicos, não é preciso fazer *backpatching*.
+Temporários (`t1`, `t2`, …) e rótulos (`L1`, `L2`, …) vêm de contadores globais; um temporário nunca recebe o nome de uma variável visível. Como os desvios usam rótulos simbólicos, não é preciso fazer *backpatching*.
 
 ### Esquemas de tradução
 
@@ -160,11 +182,23 @@ N    op         arg1             arg2       result
 11   ifFalse>   SOMA             20         L1
 ```
 
+## Código-alvo
+
+Resumo; os detalhes estão na seção 4 do relatório.
+
+- **Registradores:** R0 é o valor de retorno; R1 a R7 guardam operandos, resultados e argumentos. Há um descritor de registradores e um de endereços, válidos dentro do bloco básico.
+- **Reutilização:** `get_reg` prefere um registrador livre; senão, o que exige menos `ST`. Um valor vivo que só está no registrador é gravado antes (*spill*).
+- **Fim de bloco:** os valores vivos vão para a memória. A análise de vivacidade evita gravar temporários que não serão mais usados.
+- **Desvios:** `ifFalse a < b goto L` vira `SUB Rd, Ra, Rb` e `BGEZ Rd, L` (o desvio da condição contrária).
+- **Chamadas:** argumentos em R1..Rn, resultado em R0; o chamador empilha o que ainda vai usar, o que permite recursão.
+- **Só `int`.**
+
 ## Testes
 
 | Pasta | Conteúdo |
 |---|---|
-| `validos/` | exemplo do enunciado, programa completo do TP I, recursão (fatorial), escopos de bloco, conversões de tipo, chamada usada como comando |
+| `validos/` | exemplo do enunciado, programa completo do TP I, recursão (fatorial), escopos de bloco, conversões de tipo, chamada usada como comando, *spill* de registradores, argumentos trocados |
+| `alvo_nao_suportado/` | programas corretos que geram `.tac`, mas não `.asm` |
 | `erros_lexicos/` | do TP I |
 | `erros_sintaticos/` | do TP I |
 | `erros_semanticos/` | variável não declarada, global usada antes, escopo de bloco, duplicadas, variável escondida, tipos em atribuição, tipos em expressões, quantidade e tipos de argumentos, função não declarada, `return` e condições |

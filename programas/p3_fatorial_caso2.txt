@@ -1,0 +1,13 @@
+// Problema 3 - fatorial iterativo
+// Caso 2: fronteira: n = 0
+// Esperado: resultado = 1
+principal() {
+    int n = 0;
+    int i = 2;
+    int resultado = 1;
+
+    while (i <= n) {
+        resultado = resultado * i;
+        i = i + 1;
+    }
+}

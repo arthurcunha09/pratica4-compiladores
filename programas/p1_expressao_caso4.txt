@@ -1,0 +1,12 @@
+// Problema 1 - expressao aritmetica: resultado = (a + b) * c - d
+// Caso 4: fronteira: maior inteiro de 32 bits
+// Esperado: resultado = 2147483647
+principal() {
+    int a = 1073741822;
+    int b = 1;
+    int c = 2;
+    int d = -1;
+    int resultado;
+
+    resultado = (a + b) * c - d;
+}

@@ -1,0 +1,5 @@
+// programa correto, mas o codigo-alvo so trata int: gera .tac e um AVISO, sem .asm
+principal() {
+    int nota = 7;
+    bool passou = nota >= 6;
+}

@@ -74,3 +74,73 @@ N    op         arg1             arg2       result
 24   =          t4               -          x
 25   +          TOTAL            x          t5
 26   =          t5               -          TOTAL
+
+===== Codigo-alvo (Assembly) =====
+;     TOTAL = 0
+    LD R1, #0
+    ST TOTAL, R1
+principal:
+;     param 5
+;     t4 = call contarAte, 1
+    LD R1, #5
+    PUSH R1
+    POP R1
+    CALL contarAte
+;     x = t4
+;     t5 = TOTAL + x
+    LD R1, TOTAL
+    ADD R1, R1, R0
+;     TOTAL = t5
+    ST x, R0
+    ST TOTAL, R1
+    HALT
+
+contarAte:
+;     i = 0
+    LD R2, #0
+    ST contarAte_limite, R1
+    ST contarAte_i, R2
+L1:
+;     ifFalse i < limite goto L2
+    LD R1, contarAte_i
+    LD R2, contarAte_limite
+    SUB R3, R1, R2
+    BGEZ R3, L2
+;     passo = 1
+    LD R1, #1
+;     t1 = i + passo
+    LD R2, contarAte_i
+    ADD R2, R2, R1
+;     i = t1
+;     ifFalse i == 3 goto L3
+    ST contarAte_i, R2
+    SUB R3, R2, #3
+    BNEZ R3, L3
+;     bonus = 100
+    LD R1, #100
+;     t2 = TOTAL + bonus
+    LD R2, TOTAL
+    ADD R2, R2, R1
+;     TOTAL = t2
+;     goto L4
+    ST TOTAL, R2
+    BR L4
+L3:
+;     bonus = 1
+    LD R1, #1
+;     t3 = TOTAL + bonus
+    LD R2, TOTAL
+    ADD R2, R2, R1
+;     TOTAL = t3
+    ST TOTAL, R2
+L4:
+;     goto L1
+    BR L1
+L2:
+;     return i
+    LD R1, contarAte_i
+    MOV R0, R1
+    RET
+
+Codigo intermediario salvo em testes/validos/escopos.tac
+Codigo-alvo salvo em testes/validos/escopos.asm
