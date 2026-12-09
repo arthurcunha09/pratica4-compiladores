@@ -160,19 +160,19 @@ O **`else` pendente** não existe: o corpo de `if`/`else` é sempre um `bloco` c
 |---|---|
 | `tipo` | tipo da expressão (ou `T_ERRO`) |
 | `end` | onde está o valor: variável, constante ou temporário |
-| `relop`, `rel_a`, `rel_b` | comparação ainda não gerada |
+| `relop`, `rel_a`, `rel_b` | se a expressão é uma comparação: o operador e os operandos |
 
 ### Produções relevantes
 
 | Produção | Ação | O que faz |
 |---|---|---|
 | `expressao → expressao + expressao` | `expr_aritmetica("+", $1, $3)` | confere tipos, cria temporário, emite `t = a + b` |
-| `expressao → expressao < expressao` | `expr_relacional("<", $1, $3)` | confere tipos e guarda a comparação pendente |
+| `expressao → expressao < expressao` | `expr_relacional("<", $1, $3)` | confere tipos, emite `t = a < b` e guarda o operador e os operandos |
 | `expressao → ID_LOCAL` | `expr_variavel($1)` | procura na tabela de símbolos; erro se não declarada |
 | `expressao → NUMERO` | `expr_literal(T_INT, $1)` | `end` é a própria constante |
 | `declaracao_local → tipo ID_LOCAL = expressao ;` | `declarar_variavel($1, $2, $4)` | confere duplicata e tipo, insere na tabela, emite `x = E.end` |
 | `atribuicao → ID_LOCAL = expressao ;` | `atribuir($1, $3)` | confere declaração e tipo, emite `x = E.end` |
-| `inicio_if → if ( expressao )` | `novo_rotulo()`, `desvio_se_falso(...)` | emite `ifFalse a < b goto L1` |
+| `inicio_if → if ( expressao )` | `novo_rotulo()`, `desvio_se_falso(...)` | troca a última quádrupla `t = a < b` por `ifFalse a < b goto L1` |
 | `comando_if → inicio_if bloco` | `emitir("label", ..., $1)` | emite `L1:` |
 | `comando_while → while (...) bloco` | ações no meio da regra | `L1:` antes da condição, `ifFalse` depois dela, `goto L1` e `L2:` no fim |
 | `bloco → { comandos }` | `ts_abrir_escopo()` / `ts_fechar_escopo()` | cada bloco é um escopo |

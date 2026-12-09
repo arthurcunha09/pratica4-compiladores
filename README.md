@@ -135,7 +135,7 @@ f(E1, ..., En)        código de E1..En ; param E1.end ... param En.end ; t = ca
 return E              código de E ; return E.end
 ```
 
-Uma comparação (`a < b`) não gera temporário de imediato. Se for condição de `if`/`while`, vira direto `ifFalse a < b goto L` (como no exemplo do enunciado); se for usada como valor (`passou = MEDIA >= 6;`), vira `t = a >= b`.
+Uma comparação (`a < b`) gera `t = a < b` assim que é reduzida, como as operações aritméticas; assim ela é avaliada na ordem em que aparece, mesmo antes de uma chamada de função (`f(X < 1, g())`). Se for a condição de um `if`/`while`, essa quádrupla é trocada por `ifFalse a < b goto L` (como no exemplo do enunciado).
 
 Os parâmetros só são empilhados depois que todos os argumentos foram avaliados, para que chamadas aninhadas (`f(g(1), g(2))`) não misturem seus `param`.
 

@@ -49,8 +49,9 @@ typedef enum {
 typedef struct {
     Tipo tipo;
     char *end;              /* variavel, constante ou temporario */
-    char *relop;            /* comparacao ainda nao gerada (a relop b) */
+    char *relop;            /* se for comparacao: end = rel_a relop rel_b */
     char *rel_a, *rel_b;
+    int temps_antes;        /* contador de temporarios antes da comparacao */
 } Expr;
 
 /* argumentos de uma chamada */
@@ -128,6 +129,10 @@ char *novo_rotulo(void);    /* L1, L2, ...  */
 
 /* As quadruplas emitidas daqui em diante pertencem a esta funcao (NULL = nenhuma). */
 void ci_funcao_atual(const char *nome);
+
+/* desfaz a ultima quadrupla e volta o contador de temporarios */
+int  ci_contador_temp(void);
+void ci_desfazer_ultima(int contador_temp);
 
 /* leitura da lista, para o gerador de codigo-alvo */
 int ci_total(void);
@@ -483,20 +488,9 @@ static Expr *nova_expr(Tipo t, const char *end) {
 
 static Expr *expr_erro(void) { return nova_expr(T_ERRO, "?"); }
 
-/* gera t = a relop b, se houver comparacao pendente */
-static char *valor(Expr *e) {
-    if (e->relop) {
-        char *t = novo_temp();
-        emitir(e->relop, e->rel_a, e->rel_b, t);
-        e->end = t;
-        e->relop = NULL;
-    }
-    return e->end;
-}
-
 /* converte int -> float quando preciso */
 static char *converter(Expr *e, Tipo destino) {
-    char *v = valor(e);
+    char *v = e->end;
     if (destino == T_FLOAT && e->tipo == T_INT) {
         char *t = novo_temp();
         emitir("itof", v, NULL, t);
@@ -540,13 +534,20 @@ Expr *expr_aritmetica(const char *op, Expr *a, Expr *b) {
     return nova_expr(r, t);
 }
 
-static Expr *comparacao_pendente(const char *op, Expr *a, Expr *b, Tipo comum) {
+/* Gera t = a relop b na hora, para respeitar a ordem de avaliacao.
+ * Se for a condicao de um if/while, desvio_se_falso troca essa
+ * quadrupla por "ifFalse a relop b goto L". */
+static Expr *comparacao(const char *op, Expr *a, Expr *b, Tipo comum) {
     char *va = converter(a, comum);
     char *vb = converter(b, comum);
-    Expr *e = nova_expr(T_BOOL, NULL);
+    int antes = ci_contador_temp();
+    char *t = novo_temp();
+    emitir(op, va, vb, t);
+    Expr *e = nova_expr(T_BOOL, t);
     e->relop = strdup(op);
     e->rel_a = va;
     e->rel_b = vb;
+    e->temps_antes = antes;
     return e;
 }
 
@@ -558,21 +559,21 @@ Expr *expr_relacional(const char *op, Expr *a, Expr *b) {
         return expr_erro();
     }
     Tipo comum = (a->tipo == T_FLOAT || b->tipo == T_FLOAT) ? T_FLOAT : T_INT;
-    return comparacao_pendente(op, a, b, comum);
+    return comparacao(op, a, b, comum);
 }
 
 Expr *expr_igualdade(const char *op, Expr *a, Expr *b) {
     if (a->tipo == T_ERRO || b->tipo == T_ERRO) return expr_erro();
     if (eh_numerico(a->tipo) && eh_numerico(b->tipo)) {
         Tipo comum = (a->tipo == T_FLOAT || b->tipo == T_FLOAT) ? T_FLOAT : T_INT;
-        return comparacao_pendente(op, a, b, comum);
+        return comparacao(op, a, b, comum);
     }
     if (a->tipo != b->tipo) {
         erro_semantico("operador '%s' compara tipos incompativeis: %s e %s",
                        op, nome_tipo(a->tipo), nome_tipo(b->tipo));
         return expr_erro();
     }
-    return comparacao_pendente(op, a, b, a->tipo);
+    return comparacao(op, a, b, a->tipo);
 }
 
 Expr *expr_menos_unario(Expr *a) {
@@ -581,9 +582,8 @@ Expr *expr_menos_unario(Expr *a) {
         erro_semantico("menos unario nao se aplica ao tipo %s", nome_tipo(a->tipo));
         return expr_erro();
     }
-    char *v = valor(a);
     char *t = novo_temp();
-    emitir("minus", v, NULL, t);
+    emitir("minus", a->end, NULL, t);
     return nova_expr(a->tipo, t);
 }
 
@@ -743,9 +743,12 @@ void cmd_return(Expr *e) {
 void desvio_se_falso(Expr *cond, const char *rotulo, const char *comando) {
     if (cond->tipo != T_BOOL && cond->tipo != T_ERRO)
         erro_semantico("condicao do %s deve ser bool, mas e %s", comando, nome_tipo(cond->tipo));
-    if (cond->relop) {
+    /* a comparacao e sempre a ultima quadrupla da condicao */
+    const Quadrupla *ult = ci_total() ? ci_quadrupla(ci_total() - 1) : NULL;
+    if (cond->relop && ult && ult->result && strcmp(ult->result, cond->end) == 0) {
         char op[16];
         snprintf(op, sizeof op, "ifFalse%s", cond->relop);
+        ci_desfazer_ultima(cond->temps_antes);
         emitir(op, cond->rel_a, cond->rel_b, rotulo);
     } else {
         emitir("ifFalse", cond->end, NULL, rotulo);
@@ -930,6 +933,13 @@ char *novo_rotulo(void) {
 }
 
 void ci_funcao_atual(const char *nome) { funcao_atual = nome; }
+int ci_contador_temp(void) { return cont_temp; }
+
+void ci_desfazer_ultima(int contador_temp) {
+    nquads--;
+    cont_temp = contador_temp;
+}
+
 int ci_total(void) { return nquads; }
 const Quadrupla *ci_quadrupla(int i) { return &quads[i]; }
 
