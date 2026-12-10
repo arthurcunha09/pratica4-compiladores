@@ -15,19 +15,7 @@ Tudo está em **dois arquivos-fonte**: `lexico.l` e `sintatico.y`.
 
 ## Como compilar e executar
 
-Requisitos: `gcc`, `flex`, `bison` e `make` (Linux ou WSL).
-
-```bash
-make                                  # gera ./compilador
-./compilador programa.txt             # mostra todas as etapas e grava programa.tac e programa.asm
-./compilador programa.txt saida.tac   # grava saida.tac e saida.asm
-make programas                        # compila os problemas do TP para saidas/programas/
-make testes                           # roda todos os testes válidos e inválidos
-```
-
-Sem `make`: `bison -d sintatico.y && flex lexico.l && gcc sintatico.tab.c lex.yy.c -o compilador`.
-
-Para executar no simulador: abrir o `.asm` com o botão **Abrir .asm**, deixar **Memória inicial** vazia e clicar em **Executar**. O resultado aparece na tabela **Memória**.
+`make` gera `./compilador` (sem `make`: `bison -d sintatico.y && flex lexico.l && gcc sintatico.tab.c lex.yy.c -o compilador`). `./compilador programa.txt` mostra todas as etapas e grava `programa.tac` e `programa.asm`; `make programas` faz isso para todos os problemas. No simulador: **Abrir .asm**, deixar a **Memória inicial** vazia e **Executar**; o resultado aparece na tabela **Memória**. As instruções completas estão no `LEIAME.md`.
 
 ---
 
@@ -35,17 +23,7 @@ Para executar no simulador: abrir o `.asm` com o botão **Abrir .asm**, deixar *
 
 A linguagem é imperativa, com variáveis globais e locais, funções, `if`/`else`, `while` e quatro tipos: `int`, `float`, `bool` e `string`. O programa começa em `principal`.
 
-### Convenções léxicas
-
-O nome já diz o que o identificador é:
-
-| Identificador | Regra | Exemplos |
-|---|---|---|
-| variável global | só maiúsculas, dígitos e `_` | `SOMA`, `LIMITE_1` |
-| variável local e parâmetro | só minúsculas, dígitos e `_` | `x`, `resultado`, `valor_1` |
-| função | verbo no infinitivo (`-ar`, `-er`, `-ir`) + letra maiúscula | `calcularFatorial`, `somarValores` |
-
-Qualquer outra mistura (`Contador`, `somaTotal`) é **erro léxico**. Comentários começam com `//` e vão até o fim da linha. Espaços, tabulações e quebras de linha são ignorados.
+**Convenções léxicas:** o nome já diz o que o identificador é. Variável global só tem maiúsculas, dígitos e `_` (`SOMA`); local e parâmetro, só minúsculas, dígitos e `_` (`resultado`); função é um verbo no infinitivo seguido de maiúscula (`calcularFatorial`). Qualquer outra mistura (`Contador`, `somaTotal`) é **erro léxico**. Comentários começam com `//`.
 
 ### Definições regulares do Flex
 
@@ -317,6 +295,8 @@ Na volta: `RET` com R0 = 1; `POP` do 2 → R0 = 2; `RET`; `POP` do 3 → R0 = 6;
 
 Os arquivos de **todos** os casos estão em `programas/` (fonte) e `saidas/programas/` (`.tac`, `.asm` e a saída completa do compilador em `.txt`). Abaixo, o fluxo do caso do enunciado e a tabela dos demais. Nos casos de um mesmo problema só mudam os valores de entrada; com um valor negativo surge também o `minus`.
 
+O código intermediário aparece como a lista de quádruplas. A forma em texto de cada quádrupla (`t1 = a + b`) não é repetida à parte: o compilador a escreve como comentário (`;`) antes das instruções correspondentes no Assembly.
+
 Os resultados da coluna **Obtido** foram lidos na tabela *Memória* do simulador do Moodle, com cada `.asm` executado sem nenhuma edição (03/12/2026). Em todos, o estado final foi *Finalizado* com `SP = 0` (pilha vazia).
 
 ### 5.1 Expressão aritmética
@@ -338,21 +318,7 @@ principal() {
 }
 ```
 
-**Código de três endereços**
-
-```
-principal:
-    a = 2
-    b = 3
-    c = 4
-    d = 5
-    t1 = a + b
-    t2 = t1 * c
-    t3 = t2 - d
-    resultado = t3
-```
-
-**Quádruplas**
+**Código intermediário (quádruplas)**
 
 ```
 N    op         arg1             arg2       result
@@ -433,32 +399,7 @@ principal() {
 }
 ```
 
-**Código de três endereços**
-
-```
-principal:
-    a = 7
-    b = 12
-    c = 5
-    ifFalse a >= b goto L1
-    ifFalse a >= c goto L2
-    maior = a
-    goto L3
-L2:
-    maior = c
-L3:
-    goto L4
-L1:
-    ifFalse b >= c goto L5
-    maior = b
-    goto L6
-L5:
-    maior = c
-L6:
-L4:
-```
-
-**Quádruplas**
+**Código intermediário (quádruplas)**
 
 ```
 N    op         arg1             arg2       result
@@ -565,24 +506,7 @@ principal() {
 }
 ```
 
-**Código de três endereços**
-
-```
-principal:
-    n = 5
-    i = 2
-    resultado = 1
-L1:
-    ifFalse i <= n goto L2
-    t1 = resultado * i
-    resultado = t1
-    t2 = i + 1
-    i = t2
-    goto L1
-L2:
-```
-
-**Quádruplas**
+**Código intermediário (quádruplas)**
 
 ```
 N    op         arg1             arg2       result
@@ -666,26 +590,7 @@ principal() {
 }
 ```
 
-**Código de três endereços**
-
-```
-calcularFatorial:
-    ifFalse n <= 1 goto L1
-    return 1
-L1:
-    t1 = n - 1
-    param t1
-    t2 = call calcularFatorial, 1
-    t3 = n * t2
-    return t3
-
-principal:
-    param 5
-    t4 = call calcularFatorial, 1
-    resultado = t4
-```
-
-**Quádruplas**
+**Código intermediário (quádruplas)**
 
 ```
 N    op         arg1             arg2       result
@@ -758,7 +663,7 @@ O `PUSH R1` antes do argumento salva o `n` desta chamada; o `POP R1` depois do `
 
 ## 6. Tratamento de erros
 
-O compilador continua depois de um erro quando consegue e lista todos os que achou. Com qualquer erro, não gera `.tac` nem `.asm` e termina com código 1. Todos os testes estão em `testes/` e as saídas em `saidas/`.
+O compilador continua depois de um erro quando consegue e lista todos os que achou. Com qualquer erro, não gera `.tac` nem `.asm` e termina com código 1. Abaixo, exemplos de cada tipo; todos os testes (5 léxicos, 5 sintáticos e 11 semânticos) estão em `testes/`, com as saídas em `saidas/`.
 
 ### Léxicos
 
@@ -766,7 +671,6 @@ O compilador continua depois de um erro quando consegue e lista todos os que ach
 |---|---|
 | `int x = 3 @ 2;` | `ERRO LEXICO na linha 2: caractere invalido '@'` |
 | `int Contador = 0;` | `ERRO LEXICO na linha 1: identificador fora das convencoes 'Contador'` |
-| `int somaTotal(int a) {` | `ERRO LEXICO na linha 1: identificador fora das convencoes 'somaTotal'` |
 | `string NOME = "sem fim;` | `ERRO LEXICO na linha 1: string sem aspas de fechamento '"sem fim;'` |
 
 O lexema inválido é descartado. Por isso um erro léxico costuma vir acompanhado de um sintático: em `3 @ 2` sobra `3 2`.
@@ -776,10 +680,10 @@ O lexema inválido é descartado. Por isso um erro léxico costuma vir acompanha
 | Programa | Mensagem |
 |---|---|
 | `int x = 1` sem `;` | `ERRO SINTATICO na linha 3: syntax error, unexpected ID_LOCAL (perto de 'x')` |
-| `int x = (2 + 3;` | `ERRO SINTATICO na linha 2: syntax error, unexpected PONTO_VIRGULA (perto de ';')` |
 | `if (x > 0) x = 2;` | `ERRO SINTATICO na linha 3: syntax error, unexpected ID_LOCAL, expecting ABRE_CHAVE (perto de 'x')` |
 | `int contador;` fora de função | `ERRO SINTATICO na linha 1: syntax error, unexpected ID_LOCAL, expecting PRINCIPAL or ID_FUNCAO or ID_GLOBAL (perto de 'contador')` |
-| `int TOTAL;` dentro de função | `ERRO SINTATICO na linha 2: syntax error, unexpected ID_GLOBAL, expecting ID_LOCAL (perto de 'TOTAL')` |
+
+No primeiro, o erro é acusado na linha seguinte porque o analisador só percebe a falta do `;` ao ler o próximo token.
 
 A produção `comando → error ;` descarta tokens até o próximo `;` e a análise continua (recuperação em modo pânico).
 
@@ -788,29 +692,15 @@ A produção `comando → error ;` descarta tokens até o próximo `;` e a anál
 | Verificação | Mensagem |
 |---|---|
 | variável não declarada | `variavel 'y' nao declarada` |
-| variável de bloco usada fora dele | `variavel 'dentro' nao declarada` |
 | declaração duplicada | `'r' ja foi declarada neste escopo (linha 5)` |
 | local com o nome de outra visível | `'i' ja foi declarada em um bloco externo de 'contarAte' (linha 3)` |
 | atribuição incompatível | `atribuicao incompativel: 'x' e int, mas a expressao e float` |
 | operador aritmético | `operador '+' nao se aplica aos tipos string e int` |
-| operador relacional | `operador '<' exige operandos numericos, mas recebeu string e string` |
-| função não declarada | `funcao 'calcularTotal' nao declarada` |
 | quantidade de argumentos | `funcao 'somarValores' espera 2 argumento(s), mas recebeu 1` |
-| tipo de argumento | `argumento 1 de 'dobrarValor' e string, mas o parametro e int` |
 | tipo do `return` | `'pegarNome' deve retornar int, mas a expressao e string` |
 | condição | `condicao do if deve ser bool, mas e int` |
 
-Todas começam com `ERRO SEMANTICO na linha N:`. Uma expressão com erro recebe o tipo `T_ERRO`, que não gera novas mensagens (sem cascata).
-
-### Programa correto que o código-alvo não suporta
-
-Não é erro: o `.tac` é gerado, o `.asm` não, e aparece um aviso.
-
-| Situação | Aviso |
-|---|---|
-| variável `bool` | `AVISO: codigo-alvo nao gerado: tipo bool nao suportado no codigo-alvo ('passou', linha 4).` |
-| constante grande | `AVISO: codigo-alvo nao gerado: constante 3000000000 nao cabe em 32 bits.` |
-| sem `principal` | `AVISO: codigo-alvo nao gerado: o programa nao tem a funcao principal.` |
+Todas começam com `ERRO SEMANTICO na linha N:`. Os testes também cobrem variável de bloco usada fora dele, operador relacional, função não declarada e tipo de argumento. Uma expressão com erro recebe o tipo `T_ERRO`, que não gera novas mensagens (sem cascata).
 
 ### Erros no Assembly
 
@@ -824,11 +714,10 @@ Investigando com as mensagens do simulador, encontramos a diferença que definiu
 - Não há entrada/saída, vetores, `for`, `else if` sem chaves, operadores lógicos (`&&`, `||`, `!`), resto da divisão nem comentário de bloco. Os valores de entrada são atribuídos no programa.
 - O compilador não verifica se uma variável foi inicializada antes de ser lida (o simulador acusa) nem se toda função com tipo executa um `return` (R0 ficaria com um valor qualquer).
 - As mensagens sintáticas vêm do Bison: trechos em inglês e nomes de tokens.
-- O lexema inválido é descartado, o que pode gerar um erro sintático a mais.
 - Um erro sintático fora do corpo de uma função encerra a análise, porque a recuperação só existe em `comando`.
 
 **Tipos e operações no código-alvo**
-- Só `int`. Programas com `float`, `bool` ou `string` são analisados e geram `.tac`, mas não `.asm`.
+- Só `int`. Um programa correto com `float`, `bool` ou `string`, com uma constante que não cabe em 32 bits ou sem `principal` gera o `.tac`, mas não o `.asm`, e o compilador avisa o motivo: `AVISO: codigo-alvo nao gerado: tipo bool nao suportado no codigo-alvo ('passou', linha 4).` Os três casos estão em `testes/alvo_nao_suportado/`.
 - Uma comparação só vira código como condição de `if`/`while`, não como valor (`bool b = x > 3;`).
 - Aritmética de 32 bits sem detecção de estouro: 13! já não cabe.
 - A comparação usa `a - b`. Se a subtração estourar 32 bits (por exemplo, 2000000000 comparado com -2000000000), o desvio sai errado.
