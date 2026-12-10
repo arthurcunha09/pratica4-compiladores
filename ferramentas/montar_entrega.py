@@ -9,7 +9,6 @@ import zipfile
 # caminho no projeto -> caminho no zip
 ARQUIVOS = {
     'entrega/tp-final/LEIAME.md': 'LEIAME.md',
-    'relatorio/relatorio.pdf': 'relatorio.pdf',
     'lexico.l': 'lexico.l',
     'sintatico.y': 'sintatico.y',
     'Makefile': 'Makefile',

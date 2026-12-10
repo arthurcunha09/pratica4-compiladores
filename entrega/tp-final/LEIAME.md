@@ -29,7 +29,6 @@ No simulador do Moodle: **Abrir .asm** → apagar a *Memória inicial* → **Exe
 
 | Arquivo | O que é |
 |---|---|
-| `relatorio.pdf` | relatório técnico |
 | `lexico.l` | analisador léxico (Flex) |
 | `sintatico.y` | o resto do compilador (Bison) |
 | `programas/` | os três problemas obrigatórios e o extra, 18 casos |
@@ -37,5 +36,7 @@ No simulador do Moodle: **Abrir .asm** → apagar a *Memória inicial* → **Exe
 | `testes/` | programas válidos e inválidos |
 | `saidas/` | saída do compilador para cada teste |
 | `ferramentas/` | só para testar (Python); não faz parte do compilador |
+
+O relatório técnico (`relatorio.pdf`) é enviado em arquivo separado, fora do zip, conforme o enunciado.
 
 Outros comandos: `make programas` (gera os `.tac` e `.asm` dos problemas), `make testes` (roda todos os testes), `make verificar` (confere os resultados num interpretador próprio; precisa de Python 3).
